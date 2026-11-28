@@ -232,6 +232,14 @@ footer nav{display:flex;gap:24px}footer a{text-decoration:none}footer a:hover{co
 .fm-back h3{font-size:22px;color:var(--brass2);margin-bottom:16px}
 .fm-tap{display:inline-flex;gap:6px;align-items:center;margin-top:12px;font-size:13px;font-weight:600;color:var(--brass)}
 .fm-back .fm-tap{margin-top:auto;color:var(--brass2)}
+.fm-also{margin-top:34px}
+.fm-also-k{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:14px}
+.fm-also-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fm-also-i{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border-radius:16px;padding:18px;box-shadow:-6px -6px 14px #fff,8px 8px 18px rgba(15,30,43,.10)}
+.fm-ic2{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;color:var(--brass2);background:linear-gradient(145deg,#1B3044,#0B1824);box-shadow:3px 3px 8px rgba(15,30,43,.25)}
+.fm-also-i h4{font:600 16px 'Source Sans 3',sans-serif;color:var(--ink);margin-bottom:2px}
+.fm-also-i p{font-size:14.5px;color:var(--ink2);line-height:1.45}
+@media(max-width:760px){.fm-also-row{grid-template-columns:1fr;gap:12px}}
 @keyframes fmRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(max-width:760px){.fm-seals{gap:6px}.fm-reveal{grid-template-columns:1fr;padding:22px}.fm-big{font-size:42px}.fm-num{width:60px;height:60px;font-size:21px}.fm-track{top:29px}.fm-lbl{font-size:13.5px}.fm-stepcard{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.fm-inner,.fm-ring,.fm-num,.fm-fill{transition:none}.fm-reveal,.fm-stepcard{animation:none}}
@@ -305,7 +313,11 @@ footer nav{display:flex;gap:24px}footer a{text-decoration:none}footer a:hover{co
 <div class="head fade"><span class="kicker">Services</span><h2>From first enquiry to first shipment.</h2><p>Importers commit to producers who make the decision easy. We build that case, market by market.</p></div>
 <div class="fm-seals fade" role="tablist" aria-label="Services"><button class="fm-seal" role="tab" id="sv-t0" aria-controls="sv-p0" aria-selected="true" tabindex="0"><span class="fm-ring"><i class="ti ti-file-text" aria-hidden="true"></i><b>1</b></span><span class="fm-lbl">Export Readiness</span></button><button class="fm-seal" role="tab" id="sv-t1" aria-controls="sv-p1" aria-selected="false" tabindex="-1"><span class="fm-ring"><i class="ti ti-shield-check" aria-hidden="true"></i><b>2</b></span><span class="fm-lbl">Market Compliance</span></button><button class="fm-seal" role="tab" id="sv-t2" aria-controls="sv-p2" aria-selected="false" tabindex="-1"><span class="fm-ring"><i class="ti ti-users-group" aria-hidden="true"></i><b>3</b></span><span class="fm-lbl">Market Entry</span></button></div>
 <div class="fm-reveal" role="tabpanel" id="sv-p0" aria-labelledby="sv-t0"><div class="fm-big">01</div><div><h3>Export Readiness</h3><p>Buyer-grade documentation, ready for due diligence.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Multilingual product specifications</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Export price list and commercial proposal</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Logistics schedule and Incoterms</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Buyer presentation and trade catalogue</span></li></ul></div></div><div class="fm-reveal" role="tabpanel" id="sv-p1" aria-labelledby="sv-t1" hidden><div class="fm-big">02</div><div><h3>Market Compliance</h3><p>Claims and labelling cleared for each destination market.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Gluten-free and allergen claims, verified by market</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Label review and import requirements</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Certification gap analysis: GFSI, organic, Halal, Kosher</span></li></ul></div></div><div class="fm-reveal" role="tabpanel" id="sv-p2" aria-labelledby="sv-t2" hidden><div class="fm-big">03</div><div><h3>Market Entry</h3><p>Qualified importers, distributors and retail partners.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Target accounts by market and channel</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Structured outreach, follow-up and sample management</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>Buyer meetings and private label proposals</span></li></ul></div></div>
-<p class="also fade"><b>Also available:</b> export pricing models, sales dashboards and websites to support your commercial team.</p>
+<div class="fm-also fade"><span class="fm-also-k">Commercial support</span><div class="fm-also-row">
+<div class="fm-also-i"><span class="fm-ic2"><i class="ti ti-calculator" aria-hidden="true"></i></span><div><h4>Export pricing models</h4><p>Landed cost and margin by market, from ex-works to shelf.</p></div></div>
+<div class="fm-also-i"><span class="fm-ic2"><i class="ti ti-chart-bar" aria-hidden="true"></i></span><div><h4>Sales dashboards</h4><p>Pipeline, orders and performance by market, in one view.</p></div></div>
+<div class="fm-also-i"><span class="fm-ic2"><i class="ti ti-device-desktop" aria-hidden="true"></i></span><div><h4>Export websites</h4><p>Design, build and ongoing maintenance of trade-ready websites.</p></div></div>
+</div></div>
 </div></section>
 
 <section id="markets" class="dark"><div class="wrap">
@@ -420,6 +432,6 @@ function upd(){bar.classList.toggle('show',!hv&&!cv)}
 new IntersectionObserver(function(es){hv=es[0].isIntersecting;upd()}).observe(hero);
 new IntersectionObserver(function(es){cv=es[0].isIntersecting;upd()}).observe(ct);
 </script>
-<script src="assets/chat.js?v=20261129b" defer></script>
+<script src="assets/chat.js?v=20261129c" defer></script>
 </body>
 </html>
