@@ -117,16 +117,16 @@ h2{font-size:clamp(32px,4.2vw,50px);line-height:1.08;margin-top:12px}
 .tab[aria-selected=true] i{color:var(--ink)}
 .picker{display:block}
 .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;justify-items:center}
-.mk{appearance:none;border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:12px;color:#DCE3E7;font:inherit;padding:8px 2px;border-radius:16px;width:100%}
-.mk-ring{width:clamp(70px,9vw,100px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:500 clamp(17px,2vw,22px) Fraunces,serif;color:var(--brass2);background:linear-gradient(145deg,#1D3449,#0A1520);box-shadow:-6px -6px 14px rgba(255,255,255,.05),8px 8px 18px rgba(0,0,0,.5);position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.mk-ring::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--brass2);opacity:.25;transition:opacity .35s}
+.mk{appearance:none;border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:12px;color:#F7F4EE;font:inherit;padding:8px 2px;border-radius:16px;width:100%}
+.mk-ring{width:clamp(70px,9vw,100px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:600 clamp(17px,2vw,22px) Fraunces,serif;color:var(--ink);background:linear-gradient(145deg,#FFFFFF,#E4DCCB);box-shadow:-4px -4px 12px rgba(255,255,255,.08),8px 8px 20px rgba(0,0,0,.55),inset -3px -3px 8px rgba(15,30,43,.12);position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .35s}
+.mk-ring::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid var(--brass2);opacity:.55;transition:opacity .35s}
 .mk-lbl{font-weight:600;font-size:15px;text-align:center}
 .mk:hover .mk-ring{transform:translateY(-3px)}
 .mk[aria-expanded=true] .mk-ring{transform:scale(.95);background:linear-gradient(145deg,#D8B670,#B08E48);color:var(--ink);box-shadow:inset 4px 4px 10px rgba(0,0,0,.25),0 0 0 8px rgba(201,164,92,.15)}
 .mk[aria-expanded=true] .mk-ring::before{opacity:1}
 .mk[aria-expanded=true] .mk-lbl{color:var(--brass2)}
 .mk:focus-visible{outline:2px solid var(--brass2);outline-offset:4px}
-.mk-hint{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:18px;font-size:14px;color:#AEB9C1}
+.mk-hint{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:18px;font-size:14px;color:var(--brass2)}
 .mk-hint.off{display:none}
 #markets .panel{position:relative;margin-top:26px;min-height:0}
 #markets .panel h4{margin-top:18px}
