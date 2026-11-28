@@ -115,6 +115,24 @@ h2{font-size:clamp(32px,4.2vw,50px);line-height:1.08;margin-top:12px}
 .tab:hover{border-color:rgba(201,164,92,.6);color:#fff}
 .tab[aria-selected=true]{background:var(--brass2);border-color:var(--brass2);color:var(--ink)}
 .tab[aria-selected=true] i{color:var(--ink)}
+.picker{display:block}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;justify-items:center}
+.mk{appearance:none;border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:12px;color:#DCE3E7;font:inherit;padding:8px 2px;border-radius:16px;width:100%}
+.mk-ring{width:clamp(70px,9vw,100px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:500 clamp(17px,2vw,22px) Fraunces,serif;color:var(--brass2);background:linear-gradient(145deg,#1D3449,#0A1520);box-shadow:-6px -6px 14px rgba(255,255,255,.05),8px 8px 18px rgba(0,0,0,.5);position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.mk-ring::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid var(--brass2);opacity:.25;transition:opacity .35s}
+.mk-lbl{font-weight:600;font-size:15px;text-align:center}
+.mk:hover .mk-ring{transform:translateY(-3px)}
+.mk[aria-expanded=true] .mk-ring{transform:scale(.95);background:linear-gradient(145deg,#D8B670,#B08E48);color:var(--ink);box-shadow:inset 4px 4px 10px rgba(0,0,0,.25),0 0 0 8px rgba(201,164,92,.15)}
+.mk[aria-expanded=true] .mk-ring::before{opacity:1}
+.mk[aria-expanded=true] .mk-lbl{color:var(--brass2)}
+.mk:focus-visible{outline:2px solid var(--brass2);outline-offset:4px}
+.mk-hint{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:18px;font-size:14px;color:#AEB9C1}
+.mk-hint.off{display:none}
+#markets .panel{position:relative;margin-top:26px;min-height:0}
+#markets .panel h4{margin-top:18px}
+.mk-code{font:500 14px Fraunces,serif;color:var(--brass2);letter-spacing:.06em}
+#markets .panel[hidden]{display:none}
+#markets .mk-x{background:#1D3449;color:#F7F4EE;box-shadow:none}
 .panel{background:#14283A;border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:32px;min-height:320px}
 .panel h3{font-size:32px}
 .panel .rule{display:flex;gap:16px;align-items:center;margin:22px 0;padding:18px 20px;border-radius:10px;background:rgba(201,164,92,.12);border:1px solid rgba(201,164,92,.35)}
@@ -266,8 +284,8 @@ footer nav{display:flex;gap:24px}footer a{text-decoration:none}footer a:hover{co
  .trust div,.trust div+div{padding:16px 10px 16px 0;border-left:0}
  .cards,.docs{grid-template-columns:1fr}
  .picker{grid-template-columns:1fr}
- .tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
- .tab{flex:none;width:auto;scroll-snap-align:start;padding:11px 14px}
+ .tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}
+ .mk-ring{width:66px}.mk-lbl{font-size:13px}
  .steps{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
  .step{scroll-snap-align:start}
  .faq,.contact{grid-template-columns:1fr;gap:32px}
@@ -330,10 +348,11 @@ footer nav{display:flex;gap:24px}footer a{text-decoration:none}footer a:hover{co
 </div></section>
 
 <section id="markets" class="dark"><div class="wrap">
-<div class="head fade"><span class="kicker">Pick your market</span><h2>One product. Different rules in every market.</h2><p>Tap a market to see its gluten-free rule and what buyers there usually ask for.</p></div>
+<div class="head fade"><span class="kicker">Markets</span><h2>The right documents for every market.</h2><p>Each market has its own labels, claims and paperwork. Tap a market to see what we prepare for you.</p></div>
 <div class="picker fade">
-<div class="tabs" role="tablist" aria-label="Markets" id="tabs"></div>
-<div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+<div class="tabs" aria-label="Markets" id="tabs"></div>
+<div class="mk-hint" id="mk-hint"><i class="ti ti-hand-finger" aria-hidden="true"></i>Tap a market to see what we prepare</div>
+<div class="panel" role="region" id="panel" aria-live="polite" hidden></div>
 </div>
 </div></section>
 
@@ -421,19 +440,23 @@ if(hwN)hwN.addEventListener('click',function(){hw.show((hw.cur()+1)%4)});if(hwP)
 document.querySelectorAll('.fm-flip').forEach(function(f){function tg(){var on=f.classList.toggle('on');f.setAttribute('aria-pressed',on?'true':'false')}f.addEventListener('click',tg);f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}})});
 /* market picker */
 var M=[
-{k:'eu',n:'European Union',i:'ti-flag',gf:'20 ppm',gt:'Max for a "gluten-free" claim (Regulation (EU) No 828/2014).',a:['Labelling to Regulation (EU) 1169/2011','Allergens highlighted in the ingredient list','Label in the language of each country','Data sheets with EAN and shelf life']},
-{k:'uk',n:'United Kingdom',i:'ti-flag',gf:'20 ppm',gt:'Max for a "gluten-free" claim (retained EU rules).',a:['UK labelling rules after Brexit','A UK importer or business address on prepacked food (Great Britain)','Allergen emphasis in the ingredient list','English data sheets and price list']},
-{k:'na',n:'US and Canada',i:'ti-flag',gf:'20 ppm',gt:'Under 20 ppm in the US (FDA); no more than 20 ppm in Canada (Health Canada).',a:['FDA food facility registration (US)','Nutrition Facts panel in US format','English and French labels (Canada)','Allergen statements to local rules']},
-{k:'me',n:'Middle East',i:'ti-flag',gf:'20 ppm',gt:'Common reference in Gulf standards, based on Codex.',a:['Halal certificate from a recognised body','Arabic labelling','Clear production and expiry dates','Certificates of origin and health']},
-{k:'as',n:'China and Asia',i:'ti-flag',gf:'Varies',gt:'Rules and claims differ by country: checked market by market.',a:['Local-language back label','Importer registration and permits','Shelf life that fits long shipping','Data sheets and test reports in English']},
-{k:'au',n:'Australia and NZ',i:'ti-flag',gf:'No detectable gluten',gt:'Required for a "gluten-free" claim, and no oats or malted gluten cereals (Food Standards Code).',a:['Labels to the Food Standards Code','Mandatory allergen declarations','Importer and biosecurity checks','Gluten test reports for claims']}
+{k:'eu',c:'EU',n:'European Union',a:['Labels and claims checked for each EU country','Product specifications in the buyer\'s language','Importer-ready commercial documents','Certificate and test report review']},
+{k:'uk',c:'UK',n:'United Kingdom',a:['Post-Brexit labelling and importer details','English specifications and export price list','Allergen and claim review','Importer and distributor introductions']},
+{k:'na',c:'US·CA',n:'US and Canada',a:['FDA-ready labelling and Nutrition Facts','Bilingual labels for Canada','Facility registration support','Importer and distributor search']},
+{k:'me',c:'GCC',n:'Middle East',a:['Halal documentation check','Arabic label preparation','Origin and health certificate guidance','Distributor search across the Gulf']},
+{k:'as',c:'ASIA',n:'China and Asia',a:['Claim review market by market','Local-language back labels','Importer registration support, such as China GACC','Distributor search']},
+{k:'au',c:'AU·NZ',n:'Australia and NZ',a:['Food Standards Code label review','Allergen declarations','Import and biosecurity paperwork guidance','Distributor search']}
 ];
 var tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
-function show(idx){M.forEach(function(m,j){var b=document.getElementById('t-'+m.k);b.setAttribute('aria-selected',j===idx?'true':'false');b.tabIndex=j===idx?0:-1});var m=M[idx];panel.classList.remove('anim');void panel.offsetWidth;panel.classList.add('anim');panel.setAttribute('aria-labelledby','t-'+m.k);
-panel.innerHTML='<h3>'+m.n+'</h3><div class="rule"><b>'+m.gf+'</b><span>'+m.gt+'</span></div><h4>Buyers usually ask for</h4><ul>'+m.a.map(function(x){return '<li><i class="ti ti-circle-check" aria-hidden="true"></i><span>'+x+'</span></li>'}).join('')+'</ul><p class="fine">General guide only. Rules change: we check the current rules for your product and market. Not legal advice.</p>';
+var hint=document.getElementById('mk-hint');
+function show(idx){M.forEach(function(m,j){var b=document.getElementById('t-'+m.k);b.setAttribute('aria-expanded',j===idx?'true':'false')});
+if(idx<0){panel.hidden=true;panel.innerHTML='';if(hint)hint.classList.remove('off');return}
+var m=M[idx];panel.hidden=false;if(hint)hint.classList.add('off');panel.classList.remove('anim');void panel.offsetWidth;panel.classList.add('anim');panel.setAttribute('aria-labelledby','t-'+m.k);
+panel.innerHTML='<button class="fm-x mk-x" type="button" aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button><span class="mk-code">'+m.c+'</span><h3>'+m.n+'</h3><h4>What we prepare for this market</h4><ul>'+m.a.map(function(x){return '<li><i class="ti ti-circle-check" aria-hidden="true"></i><span>'+x+'</span></li>'}).join('')+'</ul><p class="fine">Every document is checked against the current rules for your product before you ship.</p>';
+panel.querySelector('.mk-x').addEventListener('click',function(){show(-1);document.getElementById('t-'+m.k).focus()});
+if(panel.getBoundingClientRect().bottom>innerHeight)panel.scrollIntoView({behavior:'smooth',block:'nearest'});
 var msg=document.getElementById('msg');if(msg&&!msg.value)msg.placeholder='e.g. gluten-free pasta, looking at '+m.n;}
-M.forEach(function(m,j){var b=document.createElement('button');b.className='tab';b.id='t-'+m.k;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel');b.innerHTML='<i class="ti ti-map-pin" aria-hidden="true"></i>'+m.n;b.addEventListener('click',function(){show(j)});b.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();var n=(j+1)%M.length;show(n);document.getElementById('t-'+M[n].k).focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();var p=(j+M.length-1)%M.length;show(p);document.getElementById('t-'+M[p].k).focus()}});tabs.appendChild(b)});
-show(0);
+M.forEach(function(m,j){var b=document.createElement('button');b.type='button';b.className='mk';b.id='t-'+m.k;b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','panel');b.innerHTML='<span class="mk-ring">'+m.c+'</span><span class="mk-lbl">'+m.n+'</span>';b.addEventListener('click',function(){show(b.getAttribute('aria-expanded')==='true'?-1:j)});tabs.appendChild(b)});
 /* reveal on scroll */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
 document.querySelectorAll('.fade').forEach(function(el,i){el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
@@ -443,6 +466,6 @@ function upd(){bar.classList.toggle('show',!hv&&!cv)}
 new IntersectionObserver(function(es){hv=es[0].isIntersecting;upd()}).observe(hero);
 new IntersectionObserver(function(es){cv=es[0].isIntersecting;upd()}).observe(ct);
 </script>
-<script src="assets/chat.js?v=20261129d" defer></script>
+<script src="assets/chat.js?v=20261129e" defer></script>
 </body>
 </html>
