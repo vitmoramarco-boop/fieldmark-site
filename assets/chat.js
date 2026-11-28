@@ -4,7 +4,7 @@
   var A = {
     services: {
       q: "What do you do?",
-      a: "We help food and beverage producers sell abroad:<br><b>Export Readiness</b> - multilingual product specifications, export price list, commercial proposal, logistics schedule and trade catalogue.<br><b>Market Compliance</b> - gluten-free and allergen claims by market, label review, import requirements and certification gap analysis.<br><b>Market Entry</b> - target importers, distributors and retailers, structured outreach, samples and private label proposals.<br>We also build export pricing models, dashboards and websites. You own every file.",
+      a: "We help food and beverage producers grow abroad:<br><b>Market entry strategy</b> - where to sell first, competitors, channels and import registrations.<br><b>Importers and distributors</b> - target lists, pitch decks, meetings and follow-up to the first order.<br><b>Private label</b> - price lists and offers to retailers and brand owners.<br><b>Export pricing</b> - landed cost models and ex-works to shelf price structures.<br><b>Trade fairs</b> - pre-show targeting, meetings and follow-up.<br><b>Sales materials</b> - export decks, catalogues and specification sheets.<br><b>Compliance</b> - gluten-free and allergen claims, labels and certification readiness.<br>You own every file.",
       k: ["service", "do you do", "offer", "help with", "what do", "build", "website", "deck", "presentation", "automation", "dashboard", "kpi", "spreadsheet", "excel", "sheet", "margin", "cost model", "forecast"]
     },
     pricing: {
