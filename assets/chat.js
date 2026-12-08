@@ -4,7 +4,7 @@
   var A = {
     services: {
       q: "What do you do?",
-      a: "We help food and beverage producers grow abroad:<br><b>Market entry strategy</b> - where to sell first, competitors, channels and import registrations.<br><b>Importers and distributors</b> - target lists, pitch decks, meetings and follow-up to the first order.<br><b>Private label</b> - price lists and offers to retailers and brand owners.<br><b>Export pricing</b> - landed cost models and ex-works to shelf price structures.<br><b>Trade fairs</b> - pre-show targeting, meetings and follow-up.<br><b>Sales materials</b> - export decks, catalogues and specification sheets.<br><b>Compliance</b> - gluten-free and allergen claims, labels and certification readiness.<br>You own every file.",
+      a: "We help food producers grow abroad:<br><b>Market entry strategy</b> - where to sell first, competitors, channels and import registrations.<br><b>Importers and distributors</b> - target lists, pitch decks, meetings and follow-up to the first order.<br><b>Private label</b> - price lists and offers to retailers and brand owners.<br><b>Export pricing</b> - landed cost models and ex-works to shelf price structures.<br><b>Trade fairs</b> - pre-show targeting, meetings and follow-up.<br><b>Sales materials</b> - export decks, catalogues and specification sheets.<br><b>Compliance</b> - allergen and free-from claims, labels and certification readiness.<br>You own every file.",
       k: ["service", "do you do", "offer", "help with", "what do", "build", "website", "deck", "presentation", "automation", "dashboard", "kpi", "spreadsheet", "excel", "sheet", "margin", "cost model", "forecast"]
     },
     pricing: {
@@ -14,7 +14,7 @@
     },
     who: {
       q: "Who do you work with?",
-      a: "Food and beverage producers and ingredient makers selling abroad, specialists in gluten-free and allergen-free food. We work with clients worldwide, in English and Italian, in any time zone.",
+      a: "Food producers and ingredient makers selling abroad. We are allergen specialists, from gluten-free to every major allergen. We work with clients worldwide, in English and Italian, in any time zone.",
       k: ["who", "industry", "industries", "size", "small", "client", "remote", "where", "international", "time zone"]
     },
     savings: {
@@ -29,8 +29,8 @@
     },
     export: {
       q: "Can you help us export?",
-      a: "Yes. We get you export-ready (data sheets, price list, proposals, logistics), check each market's rules for labels and gluten-free or allergen claims, and find and contact importers and distributors in the European Union, the United Kingdom, North America, the Middle East, Asia, Australia and New Zealand and other markets.",
-      k: ["export", "distributor", "importer", "market entry", "overseas", "import", "abroad", "gluten", "allergen", "label", "halal", "kosher", "market"]
+      a: "Yes. We get you export-ready (data sheets, price list, proposals, logistics), check each market's rules for labels and allergen and free-from claims (gluten, nuts, dairy and more), and find and contact importers and distributors in the European Union, the United Kingdom, North America, the Middle East, Asia, Australia and New Zealand and other markets.",
+      k: ["export", "distributor", "importer", "market entry", "overseas", "import", "abroad", "gluten", "allergen", "free-from", "nut", "dairy", "label", "halal", "kosher", "market"]
     },
     advice: {
       q: "Do you give tax or legal advice?",
