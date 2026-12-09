@@ -103,7 +103,7 @@
     log.appendChild(w); log.scrollTop = log.scrollHeight;
   }
   function goContact(prefill) {
-    var c = document.getElementById("contact"); if (!c) return;
+    var c = document.getElementById("contact"); if (!c) { location.href = (window.FM_CONTACT || "/contact/") + (prefill ? "?q=" + encodeURIComponent(prefill) : ""); return; }
     var ta = c.querySelector("textarea[name=message]");
     if (prefill && ta && !ta.value) ta.value = prefill;
     c.scrollIntoView({ behavior: "smooth" });
